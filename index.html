@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blooming Flower</title>
+    <style>
+        /* إعدادات الخلفية والكون ثلاثي الأبعاد */
+        *, *::after, *::before {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-bg: #0b1522;
+        }
+
+        body {
+            background-color: var(--color-bg);
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        /* حاوية الوردة وتأثير الحركة */
+        .flower {
+            position: relative;
+            transform: scale(0.9);
+            margin-bottom: 5vh; /* رفع الوردة قليلاً عن الحافة السفلية */
+        }
+
+        /* الغصن الرئيسي لنمو الورد */
+        .flower__line {
+            width: 2vmin;
+            height: 56vmin;
+            background-image: linear-gradient(to left, #000, #142544, #104d4e);
+            border-radius: 4vmin;
+            animation: growLine 4s ease-in-out forwards;
+            transform-origin: bottom center;
+        }
+
+        @keyframes growLine {
+            0% { height: 0; }
+            100% { height: 56vmin; }
+        }
+
+        /* مركز أوراق البتلات المتفتحة */
+        .flower__center {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            animation: bloom 2s 3.5s ease-in-out forwards;
+        }
+
+        @keyframes bloom {
+            to { transform: translateX(-50%) scale(1); }
+        }
+
+        /* تصميم أوراق الورد (البتلات) */
+        .flower__leaf {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 8vmin;
+            height: 11vmin;
+            border-radius: 51% 49% 47% 53% / 44% 45% 55% 56%;
+            background-image: linear-gradient(to top, #ff4d6d, #ff758f, #ffb3c1);
+            transform-origin: bottom center;
+            opacity: 0.9;
+            box-shadow: inset 0 0 2vmin rgba(0, 0, 0, 0.1);
+        }
+
+        /* توزيع البتلات لتصنع زهرة جورية متكاملة ثلاثية الأبعاد */
+        .flower__leaf--1 { transform: translateX(-50%) rotate(0deg); }
+        .flower__leaf--2 { transform: translateX(-50%) rotate(30deg); }
+        .flower__leaf--3 { transform: translateX(-50%) rotate(-30deg); }
+        .flower__leaf--4 { transform: translateX(-50%) rotate(60deg); }
+        .flower__leaf--5 { transform: translateX(-50%) rotate(-60deg); }
+        .flower__leaf--6 { transform: translateX(-50%) rotate(90deg); }
+        .flower__leaf--7 { transform: translateX(-50%) rotate(-90deg); }
+        .flower__leaf--8 { transform: translateX(-50%) rotate(120deg); }
+        .flower__leaf--9 { transform: translateX(-50%) rotate(-120deg); }
+
+        /* الأوراق الخضراء التي تخرج من الغصن */
+        .flower__grass {
+            position: absolute;
+            bottom: 10vmin;
+            width: 5vmin;
+            height: 8vmin;
+            background-image: linear-gradient(to top, #104d4e, #1a7a7c);
+            border-radius: 0 100% 0 100%;
+            opacity: 0;
+            transform-origin: left bottom;
+            animation: growLeaf 2s 2s ease-in-out forwards;
+        }
+
+        .flower__grass--left {
+            left: -4vmin;
+            transform: rotate(-30deg) scale(0);
+        }
+
+        .flower__grass--right {
+            right: -4vmin;
+            transform: rotate(30deg) scale(0) scaleX(-1);
+            transform-origin: right bottom;
+        }
+
+        @keyframes growLeaf {
+            to { opacity: 1; transform: scale(1) var(--rot, rotate(-30deg)); }
+        }
+
+        .flower__grass--right {
+            --rot: rotate(30deg) scaleX(-1);
+        }
+
+        /* شاشات الهواتف المحمولة لضبط الأبعاد */
+        @media (max-width: 600px) {
+            .flower { transform: scale(0.75); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="flower">
+        <div class="flower__line">
+            <div class="flower__grass flower__grass--left"></div>
+            <div class="flower__grass flower__grass--right"></div>
+            
+            <div class="flower__center">
+                <div class="flower__leaf flower__leaf--1"></div>
+                <div class="flower__leaf flower__leaf--2"></div>
+                <div class="flower__leaf flower__leaf--3"></div>
+                <div class="flower__leaf flower__leaf--4"></div>
+                <div class="flower__leaf flower__leaf--5"></div>
+                <div class="flower__leaf flower__leaf--6"></div>
+                <div class="flower__leaf flower__leaf--7"></div>
+                <div class="flower__leaf flower__leaf--8"></div>
+                <div class="flower__leaf flower__leaf--9"></div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
